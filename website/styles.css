@@ -1,0 +1,559 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --graffiti-yellow: #FFD700;
+    --graffiti-orange: #FF6B35;
+    --graffiti-pink: #FF006E;
+    --graffiti-purple: #8338EC;
+    --graffiti-blue: #3A86FF;
+    --graffiti-cyan: #06FFF0;
+    --dark-bg: #1a1a2e;
+    --darker-bg: #0f0f1e;
+}
+
+body {
+    font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    color: #ffffff;
+    background: var(--darker-bg);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated graffiti background with brick texture */
+.graffiti-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(0,0,0,0.03) 0px,
+            transparent 1px,
+            transparent 60px,
+            rgba(0,0,0,0.03) 61px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(0,0,0,0.03) 0px,
+            transparent 1px,
+            transparent 30px,
+            rgba(0,0,0,0.03) 31px
+        ),
+        linear-gradient(135deg,
+            var(--darker-bg) 0%,
+            var(--dark-bg) 50%,
+            var(--darker-bg) 100%);
+}
+
+.graffiti-bg::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(131, 56, 236, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(58, 134, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 60% 30%, rgba(255, 0, 110, 0.1) 0%, transparent 40%);
+    animation: drift 20s ease-in-out infinite;
+}
+
+/* Paint splatters */
+.graffiti-bg::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 3%),
+        radial-gradient(circle at 90% 10%, rgba(255, 107, 53, 0.1) 0%, transparent 4%),
+        radial-gradient(circle at 70% 80%, rgba(6, 255, 240, 0.1) 0%, transparent 3%),
+        radial-gradient(circle at 30% 70%, rgba(255, 0, 110, 0.1) 0%, transparent 5%),
+        radial-gradient(circle at 50% 40%, rgba(131, 56, 236, 0.1) 0%, transparent 2%);
+    opacity: 0.6;
+}
+
+@keyframes drift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(5%, 5%) rotate(2deg); }
+    66% { transform: translate(-5%, 3%) rotate(-2deg); }
+}
+
+/* Header */
+header {
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid var(--graffiti-orange);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Bangers', cursive;
+    font-size: 2rem;
+    background: linear-gradient(135deg, var(--graffiti-yellow), var(--graffiti-orange), var(--graffiti-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    -webkit-text-stroke: 2px rgba(0, 0, 0, 0.7);
+    paint-order: stroke fill;
+    filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.4))
+            drop-shadow(0 0 20px rgba(255, 107, 53, 0.5));
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--graffiti-yellow), var(--graffiti-orange));
+    transition: width 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: var(--graffiti-cyan);
+}
+
+/* Main Content */
+main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+section {
+    padding: 5rem 0;
+    position: relative;
+}
+
+/* Hero Section */
+#hero {
+    text-align: center;
+    padding: 8rem 0;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.graffiti-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(4rem, 12vw, 8rem);
+    line-height: 0.9;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg,
+        var(--graffiti-yellow) 0%,
+        var(--graffiti-orange) 25%,
+        var(--graffiti-pink) 50%,
+        var(--graffiti-purple) 75%,
+        var(--graffiti-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: glow 3s ease-in-out infinite alternate;
+    letter-spacing: 4px;
+    position: relative;
+    -webkit-text-stroke: 3px rgba(0, 0, 0, 0.8);
+    paint-order: stroke fill;
+    filter: drop-shadow(4px 4px 0px rgba(0, 0, 0, 0.3))
+            drop-shadow(0 0 30px rgba(255, 107, 53, 0.5));
+}
+
+/* Dripping paint effect */
+.graffiti-title::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 20%;
+    width: 4px;
+    height: 30px;
+    background: linear-gradient(180deg, var(--graffiti-orange), transparent);
+    border-radius: 0 0 50% 50%;
+    opacity: 0.7;
+}
+
+.graffiti-title::before {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    right: 25%;
+    width: 3px;
+    height: 25px;
+    background: linear-gradient(180deg, var(--graffiti-pink), transparent);
+    border-radius: 0 0 50% 50%;
+    opacity: 0.7;
+}
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5))
+                drop-shadow(0 0 40px rgba(255, 107, 53, 0.3));
+    }
+    to {
+        filter: drop-shadow(0 0 30px rgba(255, 107, 53, 0.7))
+                drop-shadow(0 0 60px rgba(255, 215, 0, 0.4));
+    }
+}
+
+.hero-subtitle {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 900;
+    color: var(--graffiti-cyan);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    -webkit-text-stroke: 1.5px rgba(255, 0, 110, 0.8);
+    paint-order: stroke fill;
+    filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.4));
+    position: relative;
+}
+
+/* Dual-tone overlay effect */
+.hero-subtitle::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    color: var(--graffiti-pink);
+    -webkit-text-stroke: 0;
+    z-index: -1;
+    opacity: 0.4;
+}
+
+.hero-tagline {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: #ddd;
+    margin-bottom: 3rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Buttons */
+.cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+    border: 3px solid transparent;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--graffiti-orange), var(--graffiti-pink));
+    color: white;
+    box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(255, 107, 53, 0.5);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--graffiti-cyan);
+    border: 3px solid var(--graffiti-cyan);
+}
+
+.btn-secondary:hover {
+    background: var(--graffiti-cyan);
+    color: var(--darker-bg);
+    transform: translateY(-3px);
+}
+
+/* Content Cards - Graffiti Tag Style */
+.content-card {
+    background: rgba(26, 26, 46, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 3rem;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 2px rgba(255, 215, 0, 0.2),
+        5px 5px 0 0 rgba(0, 0, 0, 0.3);
+    position: relative;
+    transform: rotate(-0.5deg);
+    transition: all 0.3s;
+}
+
+.content-card:hover {
+    transform: rotate(0deg) translateY(-5px);
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 2px rgba(255, 215, 0, 0.3),
+        7px 7px 0 0 rgba(0, 0, 0, 0.4);
+}
+
+.highlight-card {
+    border: 4px solid var(--graffiti-purple);
+    background: rgba(131, 56, 236, 0.15);
+    box-shadow:
+        0 10px 40px rgba(131, 56, 236, 0.4),
+        inset 0 0 0 2px rgba(255, 0, 110, 0.2),
+        5px 5px 0 0 rgba(0, 0, 0, 0.3);
+}
+
+.section-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, var(--graffiti-yellow), var(--graffiti-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    text-align: center;
+    -webkit-text-stroke: 2px rgba(0, 0, 0, 0.6);
+    paint-order: stroke fill;
+    filter: drop-shadow(3px 3px 0px rgba(0, 0, 0, 0.3));
+    position: relative;
+}
+
+.large-text {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: #e0e0e0;
+    line-height: 1.8;
+}
+
+/* Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.feature-card {
+    background: rgba(26, 26, 46, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2.5rem;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s;
+    text-align: center;
+    position: relative;
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.4),
+        4px 4px 0 0 rgba(0, 0, 0, 0.2);
+}
+
+.feature-card:nth-child(1) {
+    transform: rotate(-1deg);
+}
+
+.feature-card:nth-child(2) {
+    transform: rotate(1deg);
+}
+
+.feature-card:nth-child(3) {
+    transform: rotate(-0.5deg);
+}
+
+.feature-card:nth-child(4) {
+    transform: rotate(0.5deg);
+}
+
+.feature-card:hover {
+    transform: rotate(0deg) translateY(-10px) scale(1.02);
+    border-color: var(--graffiti-cyan);
+    box-shadow:
+        0 20px 50px rgba(6, 255, 240, 0.3),
+        0 0 30px rgba(6, 255, 240, 0.2),
+        6px 6px 0 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Add spray paint edge effect */
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(135deg,
+        var(--graffiti-yellow) 0%,
+        var(--graffiti-orange) 25%,
+        var(--graffiti-pink) 50%,
+        var(--graffiti-purple) 75%,
+        var(--graffiti-cyan) 100%);
+    border-radius: 15px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.feature-card:hover::before {
+    opacity: 0.3;
+}
+
+.feature-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.6));
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--graffiti-yellow);
+    margin-bottom: 1rem;
+    -webkit-text-stroke: 1px rgba(0, 0, 0, 0.5);
+    paint-order: stroke fill;
+    filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.3));
+}
+
+.feature-card p {
+    color: #ddd;
+}
+
+/* Footer */
+footer {
+    background: rgba(15, 15, 30, 0.95);
+    border-top: 3px solid var(--graffiti-purple);
+    padding: 3rem 2rem;
+    margin-top: 5rem;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.footer-logo {
+    font-family: 'Bangers', cursive;
+    font-size: 2rem;
+    background: linear-gradient(135deg, var(--graffiti-purple), var(--graffiti-blue), var(--graffiti-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    -webkit-text-stroke: 2px rgba(0, 0, 0, 0.6);
+    paint-order: stroke fill;
+    filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.3));
+}
+
+.footer-links {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.footer-links a {
+    color: var(--graffiti-cyan);
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--graffiti-yellow);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    #hero {
+        padding: 4rem 0;
+        min-height: 70vh;
+    }
+
+    .content-card {
+        padding: 2rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
